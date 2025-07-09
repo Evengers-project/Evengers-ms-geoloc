@@ -4,9 +4,21 @@ import { AppService } from "./app.service"
 import { MongooseModule } from "@nestjs/mongoose"
 import { LocationModule } from "./location/location.module"
 import { TestModule } from "./test/test.module"
+import { ConfigModule } from "@nestjs/config"
 
 @Module({
-  imports: [MongooseModule.forRoot("mongodb://admin:admin@localhost:27017/location?authSource=admin"), LocationModule, TestModule, LocationModule],
+  imports: [
+    ConfigModule.forRoot({ isGlobal: true }),
+    MongooseModule.forRoot(
+      process.env.MONGODB_DATABASE_URL ??
+        (() => {
+          throw new Error("MONGODB_DATABASEURL environment variable is not set")
+        })(),
+    ),
+    LocationModule,
+    TestModule,
+    LocationModule,
+  ],
   controllers: [AppController],
   providers: [AppService],
 })
