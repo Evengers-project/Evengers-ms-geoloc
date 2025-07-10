@@ -37,7 +37,7 @@ export class LocationService {
   }
 
   async findByObjectType(objectType: string): Promise<LocationDocument[]> {
-    return this.locationModel.find({objectType})
+    return this.locationModel.find({objectType}).exec()
   }
 
   // Recherche selon un point et un rayon donnés
