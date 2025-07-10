@@ -35,4 +35,28 @@ export class LocationService {
   async delete(id: string): Promise<LocationDocument | null> {
     return this.locationModel.findByIdAndDelete(id).exec()
   }
+
+  async findByObjectType(objectType: string): Promise<LocationDocument[]> {
+    return this.locationModel.find({objectType})
+  }
+
+  // Recherche selon un point et un rayon donnés
+
+  async searchByPointAndRadius(coordinates: [number, number], radius: number, objectType: string): Promise<LocationDocument[]> {
+    return this.locationModel.aggregate([
+      {
+        $geoNear: {
+          near: { type: "Point", coordinates: coordinates },
+          spherical: true,
+          maxDistance: radius,
+          distanceField: "distance",
+        },
+      },
+      {
+        $match: {
+          objectType: objectType,
+        },
+      },
+    ])
+  }
 }

@@ -30,4 +30,10 @@ export class LocationController {
     await this.locationService.delete(id)
     return { message: "Location deleted" }
   }
+
+  @MessagePattern("search-location-by-coordinates-and-radius")
+  async searchByPointAndRadius(@Payload() data: { coordinates: [number, number]; radius: number; objectType: string }): Promise<LocationDocument[]> {
+    const { coordinates, radius, objectType } = data
+    return this.locationService.searchByPointAndRadius(coordinates, radius, objectType)
+  }
 }
