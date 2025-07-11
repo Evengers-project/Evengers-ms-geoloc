@@ -3,10 +3,10 @@ import { AppModule } from "./app.module"
 import { MicroserviceOptions, Transport } from "@nestjs/microservices"
 
 async function bootstrap() {
-  // 👉 Crée une app NestJS normale (serveur HTTP)
+  // Crée une app NestJS normale (serveur HTTP)
   const app = await NestFactory.create(AppModule)
 
-  // 👉 Connecte aussi un microservice NATS à la même app
+  // Connecte un microservice NATS à app
   app.connectMicroservice<MicroserviceOptions>({
     transport: Transport.NATS,
     options: {
@@ -14,8 +14,8 @@ async function bootstrap() {
     },
   })
 
-  // ✅ Démarre les deux
+  // Démarre les deux
   await app.startAllMicroservices()
-  await app.listen(3000) // maintenant, ton /test/search fonctionnera
+  await app.listen(3000)
 }
 bootstrap()
