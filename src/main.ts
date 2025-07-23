@@ -14,8 +14,6 @@ async function bootstrap() {
     },
   })
 
-  // Démarre les deux
   await app.startAllMicroservices()
-  await app.listen(3000)
 }
 bootstrap()
